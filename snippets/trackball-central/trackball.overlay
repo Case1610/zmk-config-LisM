@@ -42,3 +42,15 @@
 		y-codes = <INPUT_REL_Y>;
 		xy-to-scroll-enabled;
 };
+
+
+// Scroll layer (layer 5): while it is active, the ball scrolls instead of moving the pointer.
+// Layer 5 is the first "reserved" layer in config/lism.keymap; add it in DYA Studio with "+".
+&central_listener {
+    scroller {
+        layers = <5>;
+        input-processors =
+            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+             &scroll_runtime_input_processor>;
+    };
+};
